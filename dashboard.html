@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block head %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+    <div class="glass-card">
+        <h3>🛑 Blocked Attacks</h3>
+        <div class="metric-value">{{ total_attacks }}</div>
+    </div>
+    <div class="glass-card">
+        <h3>✅ Allowed Requests</h3>
+        <div class="metric-value">{{ total_allowed }}</div>
+    </div>
+    <div class="glass-card">
+        <h3>📊 Attack Types</h3>
+        <canvas id="attackChart" data-labels='{{ attack_labels|tojson }}' data-counts='{{ attack_counts|tojson }}'></canvas>
+    </div>
+    <div class="glass-card">
+        <h3>⚡ Recent Attacks (Live)</h3>
+        <table id="recentAttacks" style="width:100%; margin-top:1rem;">
+            <thead><tr><th>Time</th><th>IP</th><th>Type</th><th>Path</th></tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
